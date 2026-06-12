@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>详情 - 换物</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.image-swipe { width: 100%; overflow-x: auto; white-space: nowrap; background: #000; }
+.image-swipe img { width: 100%; max-height: 360px; object-fit: contain; display: inline-block; }
+.detail-info { background: #fff; padding: 16px; border-radius: 10px 10px 0 0; margin-top: -10px; position: relative; z-index: 1; }
+.detail-title { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+.detail-tags { margin-bottom: 12px; }
+.detail-desc { font-size: 14px; color: #666; line-height: 1.6; margin-bottom: 16px; }
+.detail-meta { font-size: 13px; color: #999; margin-bottom: 12px; }
+.detail-meta span { margin-right: 16px; }
+.detail-want { background: #f9f9f9; padding: 12px; border-radius: 8px; font-size: 13px; color: #666; margin-bottom: 16px; }
+.detail-want .label { color: #07c160; font-weight: 600; }
+.user-info { display: flex; align-items: center; gap: 10px; padding-top: 16px; border-top: 1px solid #f0f0f0; }
+.user-info .avatar { width: 40px; height: 40px; border-radius: 50%; background: #e0e0e0; display: flex; align-items: center; justify-content: center; font-size: 18px; color: #999; }
+.user-info .name { font-size: 15px; font-weight: 600; }
+.swap-btn { margin-top: 16px; }
+.other-items { padding: 16px; }
+.other-items .title { font-size: 15px; font-weight: 600; margin-bottom: 12px; }
+.modal-overlay { position: fixed; top:0;left:0;right:0;bottom:0; background: rgba(0,0,0,0.5); z-index: 200; display: flex; align-items: flex-end; }
+.modal-sheet { background: #fff; width: 100%; border-radius: 16px 16px 0 0; padding: 20px; max-height: 80vh; overflow-y: auto; animation: slideUp 0.3s; }
+@keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+.modal-sheet h3 { font-size: 16px; margin-bottom: 16px; }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+</head>
+<body>
+
+<div id="detailContent"></div>
+
+<nav class="tab-bar">
+  <a class="tab-item" href="index.html"><span class="icon">🔍</span>发现</a>
+  <a class="tab-item" href="publish.html"><span class="icon">➕</span>发布</a>
+  <a class="tab-item" href="messages.html"><span class="icon">💬</span>消息</a>
+  <a class="tab-item" href="mine.html"><span class="icon">👤</span>我的</a>
+</nav>
+
+<script src="js/supabase.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/detail.js"></script>
+</body>
+</html>

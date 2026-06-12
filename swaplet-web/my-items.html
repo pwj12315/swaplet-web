@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>我的物品 - 换物</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.header { display:flex; align-items:center; padding:16px; background:#fff; position:sticky; top:0; z-index:10; }
+.header .back { font-size:22px; color:#333; text-decoration:none; margin-right:10px; }
+.header .title { font-size:17px; font-weight:600; }
+.my-item { display:flex; gap:12px; padding:12px 16px; background:#fff; border-bottom:1px solid #f5f5f5; align-items:center; }
+.my-item img { width:60px; height:60px; border-radius:8px; object-fit:cover; }
+.my-item .info { flex:1; }
+.my-item .name { font-size:14px; font-weight:600; margin-bottom:4px; }
+.my-item .meta { font-size:12px; color:#999; }
+.my-item .status-tag { padding:2px 8px; border-radius:4px; font-size:11px; }
+.status-available { background:#e8f5e9; color:#07c160; }
+.status-delisted { background:#f5f5f5; color:#999; }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+</head>
+<body>
+
+<div class="header">
+  <a href="mine.html" class="back">‹</a>
+  <span class="title">我的物品</span>
+</div>
+
+<div class="page" id="itemsList" style="padding-top:0;">
+  <div class="empty-state">暂无物品</div>
+</div>
+
+<script src="js/supabase.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/my-items.js"></script>
+</body>
+</html>
