@@ -1,7 +1,8 @@
 // Supabase 客户端初始化
 // 注册后替换下方的 URL 和 anon key
-const SUPABASE_URL = https://oxivbptycjbrekzvhyag.supabase.co/rest/v1/;
-const SUPABASE_ANON_KEY = sb_publishable_0aT3xKBSfaSi6SK9HB87-g_8gctnzAy;
+const SUPABASE_URL = 'https://oxivbptycjbrekzvhyag.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_0aT3xKBSfaSi6SK9HB87-g_8gctnzAy';
+
 
 const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
