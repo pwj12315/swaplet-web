@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>发布物品 - 换物</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.form-section { background: #fff; border-radius: 10px; padding: 16px; margin-bottom: 12px; }
+.section-title { font-size: 14px; font-weight: 600; margin-bottom: 12px; color: #333; }
+.image-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+.img-cell { width: 80px; height: 80px; border-radius: 6px; object-fit: cover; }
+.img-cell-wrap { position: relative; }
+.img-cell-wrap .del { position: absolute; top: -6px; right: -6px; width: 22px; height: 22px; background: rgba(0,0,0,0.5); color: #fff; border-radius: 50%; text-align: center; line-height: 22px; font-size: 14px; cursor: pointer; }
+.add-img { width: 80px; height: 80px; border: 1px dashed #ccc; border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #999; cursor: pointer; font-size: 30px; }
+.add-img span { font-size: 10px; margin-top: 2px; }
+.form-input, .form-textarea, .form-select { width: 100%; padding: 10px 12px; border: 1px solid #e0e0e0; border-radius: 6px; font-size: 14px; outline: none; }
+.form-textarea { min-height: 80px; resize: vertical; }
+.form-input:focus, .form-textarea:focus { border-color: #07c160; }
+.form-select { background: #fff; }
+.condition-group { display: flex; flex-wrap: wrap; gap: 8px; }
+.cond-btn { padding: 6px 16px; border: 1px solid #e0e0e0; border-radius: 20px; font-size: 13px; cursor: pointer; background: #fff; color: #666; }
+.cond-btn.active { border-color: #07c160; color: #07c160; background: #e8f5e9; }
+.location-row { display: flex; gap: 8px; align-items: center; }
+.location-row input { flex: 1; }
+.location-row button { white-space: nowrap; padding: 10px 16px; background: #f0f0f0; border: 1px solid #e0e0e0; border-radius: 6px; font-size: 13px; cursor: pointer; }
+.submit-btn { margin-top: 16px; }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+</head>
+<body>
+
+<div class="page">
+  <div class="form-section">
+    <div class="section-title">物品图片（最多9张）</div>
+    <div class="image-grid" id="imageGrid">
+      <div class="add-img" onclick="chooseImages()">+<span>添加图片</span></div>
+    </div>
+    <input type="file" id="fileInput" accept="image/*" multiple style="display:none" onchange="handleFiles(event)" />
+  </div>
+
+  <div class="form-section">
+    <div class="section-title">物品名称</div>
+    <input class="form-input" id="titleInput" placeholder="简单描述你的物品（必填）" maxlength="30" />
+  </div>
+
+  <div class="form-section">
+    <div class="section-title">分类</div>
+    <select class="form-select" id="categorySelect">
+      <option value="">选择分类（必选）</option>
+      <option>数码</option><option>家居</option><option>服饰</option><option>美妆</option>
+      <option>图书</option><option>母婴</option><option>食品</option><option>运动</option>
+      <option>潮玩</option><option>其他</option>
+    </select>
+  </div>
+
+  <div class="form-section">
+    <div class="section-title">新旧程度</div>
+    <div class="condition-group" id="conditionGroup">
+      <span class="cond-btn" data-val="全新">全新</span>
+      <span class="cond-btn" data-val="几乎全新">几乎全新</span>
+      <span class="cond-btn" data-val="轻微使用痕迹">轻微使用痕迹</span>
+      <span class="cond-btn" data-val="明显使用痕迹">明显使用痕迹</span>
+      <span class="cond-btn" data-val="老旧">老旧</span>
+    </div>
+  </div>
+
+  <div class="form-section">
+    <div class="section-title">详细描述（选填）</div>
+    <textarea class="form-textarea" id="descInput" placeholder="物品的规格、品牌、使用情况等" maxlength="300"></textarea>
+  </div>
+
+  <div class="form-section">
+    <div class="section-title">想换什么样的东西（选填）</div>
+    <input class="form-input" id="wantInput" placeholder="比如：想换一个蓝牙音箱" maxlength="50" />
+  </div>
+
+  <div class="form-section">
+    <div class="section-title">面交位置</div>
+    <div class="location-row">
+      <input class="form-input" id="locationInput" placeholder="输入地址或点击自动定位" />
+      <button onclick="autoLocate()">📍 自动定位</button>
+    </div>
+  </div>
+
+  <button class="btn-primary submit-btn" id="submitBtn" onclick="submit()">立即发布</button>
+</div>
+
+<nav class="tab-bar">
+  <a class="tab-item" href="index.html"><span class="icon">🔍</span>发现</a>
+  <a class="tab-item active" href="publish.html"><span class="icon">➕</span>发布</a>
+  <a class="tab-item" href="messages.html"><span class="icon">💬</span>消息</a>
+  <a class="tab-item" href="mine.html"><span class="icon">👤</span>我的</a>
+</nav>
+
+<script src="js/supabase.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/publish.js"></script>
+</body>
+</html>

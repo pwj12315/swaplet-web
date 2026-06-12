@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>我的 - 换物</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.profile-card { background:#fff; border-radius:10px; padding:20px; display:flex; align-items:center; gap:14px; margin-bottom:12px; }
+.avatar { width:56px; height:56px; border-radius:50%; background:#e0e0e0; display:flex; align-items:center; justify-content:center; font-size:24px; color:#999; }
+.nickname { font-size:18px; font-weight:700; }
+.nickname-sub { font-size:12px; color:#999; margin-top:2px; cursor:pointer; }
+.menu-list { background:#fff; border-radius:10px; overflow:hidden; }
+.menu-item { display:flex; align-items:center; justify-content:space-between; padding:16px; border-bottom:1px solid #f5f5f5; cursor:pointer; font-size:15px; color:#333; text-decoration:none; }
+.menu-item .arrow { color:#ccc; font-size:14px; }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+</head>
+<body>
+
+<div class="page">
+  <div class="profile-card">
+    <div class="avatar" id="avatarLetter">匿</div>
+    <div>
+      <div class="nickname" id="nicknameDisplay">点击设置昵称</div>
+      <div class="nickname-sub" onclick="editNickname()">修改昵称</div>
+    </div>
+  </div>
+
+  <div class="menu-list">
+    <a class="menu-item" href="my-items.html">我的物品 <span class="arrow">›</span></a>
+    <a class="menu-item" href="swaps.html">交换记录 <span class="arrow">›</span></a>
+  </div>
+
+  <div style="margin-top:24px;">
+    <button class="btn-outline" onclick="editNickname()">修改昵称</button>
+  </div>
+</div>
+
+<nav class="tab-bar">
+  <a class="tab-item" href="index.html"><span class="icon">🔍</span>发现</a>
+  <a class="tab-item" href="publish.html"><span class="icon">➕</span>发布</a>
+  <a class="tab-item" href="messages.html"><span class="icon">💬</span>消息</a>
+  <a class="tab-item active" href="mine.html"><span class="icon">👤</span>我的</a>
+</nav>
+
+<script src="js/supabase.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/mine.js"></script>
+</body>
+</html>

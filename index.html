@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>发现好物 - 换物</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+</head>
+<body>
+
+<div class="page">
+  <div class="filter-bar">
+    <select id="categoryFilter">
+      <option value="">全部分类</option>
+      <option value="数码">数码</option>
+      <option value="家居">家居</option>
+      <option value="服饰">服饰</option>
+      <option value="美妆">美妆</option>
+      <option value="图书">图书</option>
+      <option value="母婴">母婴</option>
+      <option value="食品">食品</option>
+      <option value="运动">运动</option>
+      <option value="潮玩">潮玩</option>
+      <option value="其他">其他</option>
+    </select>
+    <select id="sortFilter">
+      <option value="time">最新发布</option>
+      <option value="distance">距离最近</option>
+    </select>
+  </div>
+
+  <div id="itemList" class="waterfall">
+    <div class="col" id="leftCol"></div>
+    <div class="col" id="rightCol"></div>
+  </div>
+  <div id="loadingMore" class="loading-more" style="display:none">加载中...</div>
+  <div id="noMore" class="loading-more" style="display:none">— 没有更多了 —</div>
+</div>
+
+<nav class="tab-bar">
+  <a class="tab-item active" href="index.html"><span class="icon">🔍</span>发现</a>
+  <a class="tab-item" href="publish.html"><span class="icon">➕</span>发布</a>
+  <a class="tab-item" href="messages.html"><span class="icon">💬</span>消息</a>
+  <a class="tab-item" href="mine.html"><span class="icon">👤</span>我的</a>
+</nav>
+
+<script src="js/supabase.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/index.js"></script>
+</body>
+</html>

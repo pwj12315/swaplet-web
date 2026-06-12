@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>交换记录 - 换物</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.header { display:flex; align-items:center; padding:16px; background:#fff; position:sticky; top:0; z-index:10; }
+.header .back { font-size:22px; color:#333; text-decoration:none; margin-right:10px; }
+.header .title { font-size:17px; font-weight:600; }
+.swap-item { display:flex; gap:10px; padding:14px 16px; background:#fff; border-bottom:1px solid #f5f5f5; align-items:center; cursor:pointer; }
+.swap-item .info { flex:1; }
+.swap-item .title { font-size:14px; font-weight:600; margin-bottom:4px; }
+.swap-item .meta { font-size:12px; color:#999; }
+.status { font-size:11px; padding:2px 8px; border-radius:4px; }
+.s-pending { background:#fff3e0; color:#ff9800; }
+.s-accepted { background:#e8f5e9; color:#07c160; }
+.s-rejected { background:#f5f5f5; color:#999; }
+.s-completed { background:#e3f2fd; color:#2196f3; }
+.tabs { display:flex; background:#fff; border-bottom:1px solid #eee; }
+.tabs span { flex:1; text-align:center; padding:12px 0; font-size:14px; color:#999; cursor:pointer; }
+.tabs span.active { color:#07c160; border-bottom:2px solid #07c160; }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+</head>
+<body>
+
+<div class="header">
+  <a href="mine.html" class="back">‹</a>
+  <span class="title">交换记录</span>
+</div>
+
+<div class="tabs">
+  <span class="active" data-tab="all" onclick="switchTab('all',this)">全部</span>
+  <span data-tab="pending" onclick="switchTab('pending',this)">待确认</span>
+  <span data-tab="accepted" onclick="switchTab('accepted',this)">进行中</span>
+  <span data-tab="completed" onclick="switchTab('completed',this)">已完成</span>
+</div>
+
+<div class="page" id="swapsList" style="padding-top:0;">
+  <div class="empty-state">暂无记录</div>
+</div>
+
+<script src="js/supabase.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/swaps.js"></script>
+</body>
+</html>
